@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nih, Buat Kania</title>
+<meta name="description" content="A little digital garden, planted for Kaniakk.">
+<meta name="theme-color" content="#FFF9F0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Little Garden for You">
+<meta property="og:description" content="A little digital garden, planted for Kaniakk.">
+<meta property="og:image" content="assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/preview.png">
+<link rel="apple-touch-icon" href="assets/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="air" aria-hidden="true"></canvas>
+
+<main id="garden">
+  <header class="hero">
+    <canvas class="sprig sprig-a" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <h1>A Little Something for You</h1>
+      <p class="sub">If I could send you flowers, I’d let you choose your favorite.</p>
+      <p class="hint">Pilih satu kartu. Isinya rahasia, dan kamu cuma boleh memilih sekali.</p>
+    </div>
+    <svg class="tag" viewBox="0 0 240 180" role="img" aria-label="For Kaniakk">
+      <path class="str" d="M46 122 C 70 70, 140 52, 150 -40"/>
+      <path class="body" d="M24 104 L48 76 H226 Q234 76 234 84 V160 Q234 168 226 168 H48 L24 140 Z"/>
+      <circle class="hole" cx="44" cy="122" r="6"/>
+      <text class="t-for" x="142" y="112" text-anchor="middle">for</text>
+      <text class="t-name" x="142" y="150" text-anchor="middle">Kaniakk</text>
+    </svg>
+  </header>
+
+  <section class="beds" aria-label="Pilih satu kartu">
+    <article class="card" data-f="white-rose">
+      <div class="win"><img src="assets/kartu-1.png" alt="Makhluk berbulu dengan tatapan galak" width="1193" height="656"></div>
+      <h2>Kartu 1</h2>
+      <p>Tatapannya galak, tapi siapa tahu isinya justru yang paling lembut.</p>
+      <button class="choose" type="button" aria-label="Pilih Kartu 1">Pilih kartu ini</button>
+    </article>
+    <article class="card" data-f="pink-lily">
+      <div class="win"><img src="assets/kartu-3.png" alt="Kucing putih dengan wajah lucu menatap kamera" width="736" height="736"></div>
+      <h2>Kartu 2</h2>
+      <p>Wajahnya aneh, tapi dia menatapmu terus. Jangan-jangan dia tahu isinya.</p>
+      <button class="choose" type="button" aria-label="Pilih Kartu 2">Pilih kartu ini</button>
+    </article>
+    <article class="card" data-f="spider-lily">
+      <div class="win"><img src="assets/kartu-2.png" alt="Kucing menyodorkan buket mawar merah" width="670" height="670"></div>
+      <h2>Kartu 3</h2>
+      <p>Dia sudah melemparkan sesuatu untukmu. Hati-hati kalau dibuka?</p>
+      <button class="choose" type="button" aria-label="Pilih Kartu 3">Pilih kartu ini</button>
+    </article>
+    <article class="card" data-f="zonk">
+      <div class="win"><img src="assets/kartu-zonk.png" alt="Kucing membawa buket tulip merah muda" width="736" height="920"></div>
+      <h2>Kartu 4</h2>
+      <p>Manis sekali sambil menjilat bibir. Semoga isinya semanis kamu.</p>
+      <button class="choose" type="button" aria-label="Pilih Kartu 4">Pilih kartu ini</button>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <code>garden.plant({ for: "Kaniakk" });</code>
+    <span>Made by Yowanehaki</span>
+    <canvas class="sprig sprig-b" aria-hidden="true"></canvas>
+  </footer>
+</main>
+
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="vname" hidden>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <canvas id="glow" aria-hidden="true"></canvas>
+  <canvas id="pix" aria-hidden="true"></canvas>
+  <div class="vtop">
+    <button class="home" id="home" type="button" aria-label="Back to the garden">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13"/></svg>
+      Garden
+    </button>
+    <p class="vname" id="vname"><span></span><i></i></p>
+  </div>
+  <p class="cap" id="cap"></p>
+  <div class="note" id="note">
+    <p>Some flowers are beautiful because of their colors. Some are beautiful because of the meaning behind them. I hope this little one makes you smile.</p>
+    <button class="back" id="back" type="button">Back to the Garden</button>
+  </div>
+</div>
+
+<div id="ask" class="ask" role="dialog" aria-modal="true" aria-labelledby="ask-t" hidden>
+  <div class="ask-box">
+    <p class="ask-t" id="ask-t"></p>
+    <p class="ask-s" id="ask-s"></p>
+    <div class="ask-row">
+      <button class="ask-ok" id="ask-ok" type="button"></button>
+      <button class="ask-heart" id="ask-heart" type="button" aria-label="Pilih lagi" title="♥">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C 4 14.5 2 11 2 7.8 A 5 5 0 0 1 12 6.2 A 5 5 0 0 1 22 7.8 C 22 11 20 14.5 12 21 Z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/flowers.js"></script>
+<script src="js/catart.js"></script>
+<script src="js/roseart.js"></script>
+<script src="js/lilyart.js"></script>
+<script src="js/spiderart.js"></script>
+<script src="js/zonk.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
